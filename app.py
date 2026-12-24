@@ -263,6 +263,23 @@ hr {
 .stTextArea textarea::placeholder {
     color: #718096 !important;
 }
+/* AI Status and Current Mode Text Visibility */
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* AI Connected - Green background */
+[data-testid="stAlert"][kind="success"] {
+    background-color: #198754 !important;
+}
+
+/* Current Mode - Blue background */
+[data-testid="stAlert"][kind="info"] {
+    background-color: #176B87 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -284,10 +301,34 @@ if not GEMINI_API_KEY:
     st.stop()
 
 try:
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY,
+    http_options=types.HttpOptions(
+        retry_options=types.HttpRetryOptions(
+            attempts=4,
+            initial_delay=2,
+            max_delay=15
+        )
+    )
+  )
 except Exception as error:
-    st.error(f"Gemini connection error: {error}")
-    st.stop()
+
+    error_text = str(error)
+
+    if "503" in error_text or "UNAVAILABLE" in error_text:
+
+        st.warning(
+            "🐍 PYbot is receiving many requests right now. "
+            "Gemini is temporarily busy. "
+            "Please try again in a few moments."
+        )
+
+    else:
+
+        st.error(
+            f"PYbot encountered an error: {error_text}"
+        )
+
+    st.session_state.messages.pop()
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
@@ -571,7 +612,7 @@ st.markdown("""
 col1, col2 = st.columns(2)
 
 with col1:
-    st.success("🟢AI Connected")
+    st.success("🟢 AI Connected")
 
 with col2:
     st.info(f"🎯 Current Mode: {selected_mode}")
