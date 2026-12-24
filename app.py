@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 from google import genai
 from google.genai import types
 
@@ -12,7 +13,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
 
 # ==========================================
 # 2. PYBOT MODERN UI DESIGN
@@ -221,24 +221,27 @@ hr {
 
 
 # ==========================================
-# 3. GEMINI API CONNECTION
-# ==========================================
+# 3. GEMINI API 
 
 try:
-    GEMINI_API_KEY = st.secrets.get["GEMINI_API_KEY", ""]
-
-    client = genai.Client(api_key=GEMINI_API_KEY)
-
-except Exception:
-    st.error(
-        "Gemini API key not found. "
-        "Please configure GEMINI_API_KEY in "
-        ".streamlit/secrets.toml."
+    GEMINI_API_KEY = st.secrets.get(
+        "GEMINI_API_KEY",
+        os.getenv("GEMINI_API_KEY", "")
     )
+except Exception:
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+
+if not GEMINI_API_KEY:
+    st.error("Gemini API key not found. Please configure your API key.")
     st.stop()
 
+try:
+    client = genai.Client(api_key=GEMINI_API_KEY)
+except Exception as error:
+    st.error(f"Gemini connection error: {error}")
+    st.stop()
 
-MODEL_NAME = "gemini-3.5-flash-lite"
+MODEL_NAME = "gemini-2.5-flash"
 
 
 # ==========================================
