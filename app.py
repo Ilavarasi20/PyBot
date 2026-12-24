@@ -215,6 +215,54 @@ hr {
     background-color: #BCEAF2 !important;
     color: #102B49 !important;
 }
+/* =================================
+   PYBOT TEXT VISIBILITY IMPROVEMENT
+================================= */
+
+/* Main application text */
+.stApp,
+.stApp p,
+.stApp label,
+.stApp span {
+    color: #243B53;
+}
+
+/* Main headings */
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #102B49 !important;
+}
+
+/* Markdown text */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: #243B53 !important;
+}
+
+/* Chat messages */
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    color: #243B53 !important;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #FFFFFF !important;
+}
+
+/* Input text */
+.stTextInput input,
+.stTextArea textarea {
+    color: #102B49 !important;
+}
+
+/* Placeholder text */
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #718096 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
