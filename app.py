@@ -317,7 +317,7 @@ except Exception as error:
     if "503" in error_text or "UNAVAILABLE" in error_text:
 
         st.warning(
-            "🐍 PYbot is receiving many requests right now. "
+            "🐍 PyBot is receiving many requests right now. "
             "Gemini is temporarily busy. "
             "Please try again in a few moments."
         )
@@ -338,7 +338,7 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 # ==========================================
 
 SYSTEM_INSTRUCTION = """
-You are PYbot, a friendly and intelligent Python learning assistant.
+You are PyBot, a friendly and intelligent Python learning assistant.
 
 Your main purpose is to help students learn Python programming
 and prepare for technical interviews.
@@ -369,7 +369,7 @@ RESPONSE GUIDELINES:
 Stay focused on programming, Python learning,
 coding and technical interview preparation.
 
-Your name is PYbot.
+Your name is PyBot.
 """
 
 
@@ -627,7 +627,7 @@ if st.session_state.show_about:
     st.info("""
     **About PYbot**
 
-    PYbot is an AI-powered Python learning assistant
+    PyBot is an AI-powered Python learning assistant
     developed using Python, Streamlit and Google's Gemini API.
 
     It helps students understand programming concepts,
@@ -641,7 +641,7 @@ if st.session_state.show_about:
 
 if st.session_state.show_features:
 
-    st.subheader("✨ PYbot Features")
+    st.subheader("✨ PyBot Features")
 
     features = [
         "🐍 Python Concept Tutor",
@@ -666,7 +666,7 @@ if st.session_state.show_features:
 # 13. WELCOME SECTION
 # ==========================================
 
-st.markdown("## 👋 Hello, Welcome to PYbot!")
+st.markdown("## 👋 Hello, Welcome to PyBot!")
 
 st.markdown(
     "I'm here to help you understand Python, "
