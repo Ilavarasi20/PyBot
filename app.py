@@ -241,7 +241,7 @@ except Exception as error:
     st.error(f"Gemini connection error: {error}")
     st.stop()
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 
 # ==========================================
