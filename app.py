@@ -227,7 +227,7 @@ hr {
 try:
     API_KEY = st.secrets["GEMINI_API_KEY"]
 
-    client = genai.Client(api_key=API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY)
 
 except Exception:
     st.error(
