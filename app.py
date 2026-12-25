@@ -280,17 +280,29 @@ hr {
 [data-testid="stAlert"][kind="info"] {
     background-color: #176B87 !important;
 }
-/* Light theme for Python code blocks */
-.stCodeBlock pre {
+/* Light Theme for AI Generated Python Code */
+
+[data-testid="stCodeBlock"],
+[data-testid="stCodeBlock"] pre,
+[data-testid="stCodeBlock"] code,
+.stMarkdown pre,
+.stMarkdown pre code {
     background-color: #F3F7FC !important;
     color: #1E293B !important;
-    border: 1px solid #DCE5EF;
-    border-radius: 12px;
+    border: none !important;
+    border-radius: 10px !important;
 }
 
-/* Code text */
-.stCodeBlock code {
+/* Make all code text readable */
+[data-testid="stCodeBlock"] span,
+.stMarkdown pre span {
     color: #1E293B !important;
+}
+
+/* Code block border */
+[data-testid="stCodeBlock"] {
+    border: 1px solid #DCE5EF !important;
+    border-radius: 12px !important;
 }
 </style>
 """, unsafe_allow_html=True)
