@@ -280,9 +280,6 @@ hr {
 [data-testid="stAlert"][kind="info"] {
     background-color: #176B87 !important;
 }
-st.markdown("""
-<style>
-
 /* Light theme for Python code blocks */
 .stCodeBlock pre {
     background-color: #F3F7FC !important;
@@ -295,9 +292,6 @@ st.markdown("""
 .stCodeBlock code {
     color: #1E293B !important;
 }
-
-</style>
-""", unsafe_allow_html=True)
 </style>
 """, unsafe_allow_html=True)
 
